@@ -109,6 +109,23 @@
       </div>
       <div class="chart-legend"><span class="chart-cell mult-zero">0× 무효</span><span class="chart-cell mult-resist">½× 반감</span><span class="chart-cell mult-neutral">1× 보통</span><span class="chart-cell mult-weak">2× 약점</span><span class="chart-cell chart-changed">점 표시: 원본과 다름</span></div>
       <div class="type-chart-scroll" tabindex="0" aria-label="타입 상성표, 가로 스크롤 가능"><table id="type-chart" class="type-chart"></table></div>
+      <section class="type-calculator type-traits" aria-labelledby="type-traits-heading">
+        <h2 id="type-traits-heading">타입별 고유 효과</h2>
+        <p class="muted small">2027 신년 업데이트에서 추가·조정된 타입 효과입니다. 아래 상성 계산기는 기본 타입 상성만 반영합니다.</p>
+        <dl class="type-trait-list">
+          <div class="type-trait"><dt><span class="type" data-type="NORMAL">노말</span></dt><dd>자속 공격 기술의 피해가 추가로 1.5배 증가한다. 복합 타입의 실제 자속 기술과 해당 테라스탈 자속도 적용된다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="WATER">물</span></dt><dd>비·강한 비에서 스피드가 1.5배 증가한다. 희석 효과로 독·화상·동상, 씨뿌리기·구속·저주·소금절이 등 지정된 지속 피해를 50% 경감한다. 모든 간접 피해에 적용되는 것은 아니다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="FIGHTING">격투</span></dt><dd>풀죽음에 면역이다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="GROUND">땅</span></dt><dd>상대가 강제로 교체시키거나 전투에서 내쫓는 기술 효과를 막는다. 공격 기술의 피해 자체는 정상적으로 받으며, 자발적 교체는 제한하지 않는다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="FLYING">비행</span></dt><dd>바람 계열 공격 기술의 위력이 1.5배 증가한다. 기술 타입과 무관하게 적용된다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="PSYCHIC">에스퍼</span></dt><dd>혼란에 면역이며, 사이코필드의 선공기 차단 효과를 무시한다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="BUG">벌레</span></dt><dd>획득 경험치가 1.5배 증가한다. 비·강한 비에서는 스피드, 쾌청·매우 강한 햇살에서는 특수공격, 그래스필드 위에 접지한 상태에서는 공격이 각각 1.5배 증가한다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="ROCK">바위</span></dt><dd>급소에 맞을 때 받는 피해에 0.75배 보정이 적용된다. 급소 판정 자체가 무효화되는 것은 아니다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="GHOST">고스트</span></dt><dd>일반적인 교체·도주 구속을 무시하며 도주 가능한 전투에서 확정 도주한다. 트레이너전·특수 전투 등 전투 자체의 도주 제한은 유지된다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="DRAGON">드래곤</span></dt><dd>반감되지 않는 공격 기술의 피해가 추가로 1.5배 증가한다. 기술 타입과 무관하며, 무효 상성은 그대로 적용된다.</dd></div>
+          <div class="type-trait"><dt><span class="type" data-type="FAIRY">페어리</span></dt><dd>상대에게 상태이상·혼란을 부여할 때 미스트필드의 차단 효과를 무시한다. 다른 타입·특성 등의 면역은 유지된다.</dd></div>
+        </dl>
+      </section>
       <section class="type-calculator">
         <h2>복합 타입 방어 상성 계산기</h2>
         <p class="muted small">두 타입의 기본 배율을 곱합니다. 특성, 도구, 기술별 예외, 테라스탈·특수 전투 규칙은 적용하지 않습니다.</p>

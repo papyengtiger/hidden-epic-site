@@ -41,3 +41,12 @@
  .dex-art.item-art:has(> img[src^="assets/dex-media/cards-"]){width:42px;height:57px}
  .dex-art-large.item-art:has(> img[src^="assets/dex-media/cards-"]){width:70px;height:95px}
 }
+
+
+/* Type traits: separate actual battle rules from the base matchup grid. */
+.type-traits .type-trait-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:16px 0 0}
+.type-traits .type-trait{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#344451)}
+.type-traits .type-trait dt,.type-traits .type-trait dd{margin:0}
+.type-traits .type-trait dd{font-size:.9rem;line-height:1.6}
+.type-traits .type-trait .type{min-width:58px}
+@media(max-width:850px){.type-traits .type-trait-list{grid-template-columns:1fr}.type-traits .type-trait{grid-template-columns:62px minmax(0,1fr);gap:10px}}
