@@ -16,6 +16,9 @@
   <script defer src="assets/growth-data.js"></script>
   <script defer src="assets/media-data.js"></script>
   <script defer src="assets/mystery-data.js"></script>
+  <script defer src="assets/ui-en.js"></script>
+  <script defer src="assets/locale-en-data.js"></script>
+  <script defer src="assets/language.js"></script>
   <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -33,6 +36,7 @@
       <a href="#coupons" data-nav="coupons">쿠폰</a>
       <a href="#download" data-nav="download">다운로드</a>
     </nav>
+    <label class="site-language-wrap"><span class="sr-only">Language / 언어</span><select id="site-language" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option></select></label>
     <a class="button primary nav-play" data-link="play" target="_blank" rel="noopener">게임 시작 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
@@ -186,9 +190,9 @@ window.addEventListener('DOMContentLoaded',function(){
   var missing=Object.keys(required).filter(function(file){return required[file].some(function(k){return !window[k];});});
   var status=document.getElementById('site-status');
   status.hidden=false;
-  status.textContent=missing.length?'도감 데이터가 누락되었거나 로드되지 않았습니다: '+missing.join(', ')+'. 전체 홈페이지 ZIP을 완전히 압축 해제해 다시 열어 주세요.':'홈페이지 초기화 오류가 발생했습니다. 전체 통합판으로 교체하거나 F12 콘솔의 오류를 확인해 주세요.';
+  status.textContent=window.HE_LANG==='en'?(missing.length?'Missing or blocked encyclopedia data: '+missing.join(', ')+'. Extract the complete website package again.':'Website initialization failed. Check the browser console or reinstall the complete package.'):missing.length?'도감 데이터가 누락되었거나 로드되지 않았습니다: '+missing.join(', ')+'. 전체 홈페이지 ZIP을 완전히 압축 해제해 다시 열어 주세요.':'홈페이지 초기화 오류가 발생했습니다. 전체 통합판으로 교체하거나 F12 콘솔의 오류를 확인해 주세요.';
   var dexResult=document.getElementById('dex-results');
-  dexResult.textContent='도감을 불러오지 못했습니다. 상단 오류 안내를 확인해 주세요.';
+  dexResult.textContent=window.HE_LANG==='en'?'Could not load the encyclopedia. See the error above.':'도감을 불러오지 못했습니다. 상단 오류 안내를 확인해 주세요.';
   function fallbackRoute(){
     var page=location.hash.slice(1).split('/')[0];
     var views=Array.from(document.querySelectorAll('[data-view]'));

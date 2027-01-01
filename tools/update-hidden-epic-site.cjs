@@ -20,6 +20,7 @@ const SCRIPT_ORDER = [
   "export-growth.cjs",
   "finalize-public-data.cjs",
   ...(!DATA_ONLY ? ["export-items.cjs", "export-cards.cjs", "export-mystery.cjs", "export-media.cjs"] : []),
+  "export-english-locales.cjs",
 ];
 let rl;
 let stagedWorktree;
@@ -110,6 +111,7 @@ async function readPrivateTerms() {
 
 function buildArgs(script) {
   if (script === "finalize-public-data.cjs") return [GAME, path.join(SITE, "assets")];
+  if (script === "export-english-locales.cjs") return [path.join(GAME, "locales", "en"), path.join(GAME, "locales", "ko")];
   if (script === "export-locales.cjs") return [path.join(GAME, "locales", "ko")];
   if (script === "export-dex.cjs") {
     const speciesPaths = ["src/data/balance/pokemon-species.ts", "src/data/pokemon-species.ts"];
