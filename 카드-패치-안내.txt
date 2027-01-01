@@ -1,0 +1,26 @@
+Hidden Epic 홈페이지 - 트레이너 카드 이미지 패치
+-------------------------------------------------
+기존 Full Dex Recovery, Image Integration 및 Variant Item Image Fix 패치가 적용된 사이트용입니다.
+이 ZIP은 기존 이미지나 데이터 파일을 덮어쓰지 않고, tools 폴더의 스크립트만 교체/추가합니다.
+
+1. C:\Game\hidden-epic-site 폴더에 압축 해제합니다.
+2. CMD에서 다음을 실행합니다.
+
+cd /d C:\Game\hidden-epic-site
+node tools\export-cards.cjs "C:\Game\pokerogue-hidden-epic"
+start "" index.html
+
+정상 로그 (제공된 12월 27일 카드 정의 기준):
+Trainer Card export complete: {"cards":21,"images":4,"byCategory":{"BATTLE":5,"GROWTH":5,"FRIEND":5,"EPIC":6}}
+
+카드의 ID, 분류, 이미지 키, 등급은 src/trainers/trainer-card/trainer-card.ts의 실제 생성자 정의를 읽어 연결합니다.
+assets/images/card에 있는 아틀라스 4종과 로컬 PNG에서 정확한 프레임(제공 자료 기준 32x44)을 추출합니다.
+포획의 달인은 카드 클래스의 한글 폴백 정보를 사용하여 기존 목록에 추가합니다.
+나머지 공개 카드의 기존 번역은 유지하며, 그룹/등급 표시를 추가합니다.
+assets/locale-data.js와 assets/media-data.js에서 카드 관련 정보만 갱신합니다.
+기존 포켓몬/이로치/아이템/열매/볼 이미지를 다시 생성하거나 지우지 않습니다.
+나중에 전체 export-media.cjs를 실행해도 같은 카드 추출기가 사용됩니다.
+게임 자체, 저장 데이터, 온라인/오프라인 클라이언트에는 변경을 가하지 않습니다.
+
+원본 PNG는 제공되지 않아 실제 메타데이터와 테스트용 단색 PNG로 추출 및 DOM 검증을 진행했습니다.
+실제 이미지 및 배포 권한은 PC에서 확인해 주세요. 공개 제외 목록은 기존 방식(HE_PRIVATE_EXCLUDES)을 사용합니다.
