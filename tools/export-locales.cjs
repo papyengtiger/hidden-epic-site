@@ -14,7 +14,7 @@ function read(base){
 }
 const Dctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','assets','dex-data.js'),'utf8'),Dctx);
 const D=Dctx.window.HE_DEX;
-const exclude=(process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[]);
+const exclude=(process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[]);
 const safe=(...vals)=>!exclude.some(term=>vals.some(x=>String(x??'').toLowerCase().includes(term)));
 const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const camel=s=>s.toLowerCase().replace(/_([a-z0-9])/g,(_,c)=>c.toUpperCase());

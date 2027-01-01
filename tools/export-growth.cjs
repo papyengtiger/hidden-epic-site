@@ -13,7 +13,7 @@ const loc=JSON.parse(fs.readFileSync(files[5],'utf8').replace(/^\uFEFF/,''));
 const out=path.join(__dirname,'..','assets'),w={};
 for(const f of ['dex-data','locale-data','combat-data','reference-data'])vm.runInNewContext(fs.readFileSync(path.join(out,f+'.js'),'utf8'),{window:w});
 const species=new Set(w.HE_DEX.species.map(s=>s.id)),moveIds=new Set(w.HE_COMBAT.moves.map(s=>s.id)),items=new Set(w.HE_LOCALE.items.map(x=>x.id));
-const exclude=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean):[];
+const exclude=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean):[];
 const safeText=s=>!exclude.some(x=>String(s).toLowerCase().includes(x));
 const safe=n=>safeText(n.getText());
 function find(root,pred){let r;const visit=n=>{if(r)return;if(pred(n)){r=n;return;}ts.forEachChild(n,visit)};visit(root);return r;}

@@ -10,17 +10,16 @@ const SITE = path.resolve(process.env.HE_SITE_ROOT || "C:\\Game\\hidden-epic-sit
 const GAME = path.resolve(process.env.HE_GAME_ROOT || "C:\\Game\\pokerogue-hidden-epic");
 const EXCLUDES = path.resolve(process.env.HE_PRIVATE_EXCLUDES || path.join(path.dirname(SITE), "hidden-epic-private-excludes.txt"));
 const NO_PUBLISH = process.argv.includes("--no-publish");
+const DATA_ONLY = process.argv.includes("--data-only");
 const COMMIT_MESSAGE = "Sync Website Game Data";
 const SCRIPT_ORDER = [
   "export-dex.cjs",
   "export-locales.cjs",
   "export-combat.cjs",
-  "export-growth.cjs",
   "export-reference.cjs",
-  "export-items.cjs",
-  "export-cards.cjs",
-  "export-mystery.cjs",
-  "export-media.cjs",
+  "export-growth.cjs",
+  "finalize-public-data.cjs",
+  ...(!DATA_ONLY ? ["export-items.cjs", "export-cards.cjs", "export-mystery.cjs", "export-media.cjs"] : []),
 ];
 let rl;
 let stagedWorktree;
@@ -110,6 +109,7 @@ async function readPrivateTerms() {
 }
 
 function buildArgs(script) {
+  if (script === "finalize-public-data.cjs") return [GAME, path.join(SITE, "assets")];
   if (script === "export-locales.cjs") return [path.join(GAME, "locales", "ko")];
   if (script === "export-dex.cjs") {
     const speciesPaths = ["src/data/balance/pokemon-species.ts", "src/data/pokemon-species.ts"];

@@ -10,7 +10,7 @@ const resolveTs=()=>process.env.HE_TYPESCRIPT_PATH||require.resolve('typescript'
 const ts=require(resolveTs());
 const moveFile=second?first:path.join(root,'src','data','moves','move.ts');
 const abilityFile=second||path.join(root,'src','data','abilities','ability.ts');
-const excluded=(process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[]);
+const excluded=(process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[]);
 const safe=text=>!excluded.some(s=>text.toLowerCase().includes(s));
 function entries(file,fn,arr){
  const source=ts.createSourceFile(file,fs.readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true);

@@ -75,7 +75,7 @@ function loadAtlas(json){
 const imageRel=/^assets\/dex-media\/[a-z0-9_.-]+\.png$/;
 function syncItems({game,site,locale,result}){
  if(!Array.isArray(locale.items))throw Error('Website item list missing.');
- const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean):[];
+ const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean):[];
  const safe=s=>!privateTerms.some(x=>JSON.stringify(s).toLowerCase().includes(x));
  const imageRoot=path.join(game,'assets','images'),mediaDir=path.join(site,'assets','dex-media'),atlas=loadAtlas(path.join(imageRoot,'items.json'));
  let pixels=null; if(atlas)try{pixels=decode(atlas.png);}catch(e){console.warn('Item atlas unavailable: '+e.message);}
@@ -101,7 +101,7 @@ function syncItems({game,site,locale,result}){
  for(const r of locale.items){
   const original=r.id==='DAKRANITE'?'DARKRANITE':r.id;
   const d=data.descriptions[original],targets=data.targets[original];
-  if(d&&safe(d)){if(r.desc!==d)updated++;r.desc=d;}
+  if(d&&safe(d)&&!r.desc){updated++;r.desc=d;}
   if(targets){r.itemTargets=targets.filter(safe);if(r.itemTargets.length)targetItems++;}
   const keys=original==='DARKRANITE'?[darkId.toLowerCase(),legacyId.toLowerCase()]:data.icons[original];
   if(!keys||!safe(r.id))continue;

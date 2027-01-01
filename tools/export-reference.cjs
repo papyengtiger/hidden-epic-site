@@ -12,7 +12,7 @@ const [typ,pass,mod,defs]=files.map(parse);
 const outRoot=path.join(__dirname,'..','assets');
 const w={};for(const f of ['dex-data','locale-data','combat-data'])vm.runInNewContext(fs.readFileSync(path.join(outRoot,f+'.js'),'utf8'),{window:w});
 const species=new Set(w.HE_DEX.species.map(x=>x.id)),items=new Set(w.HE_LOCALE.items.map(x=>x.id));
-const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean):[];
+const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean):[];
 const safe=node=>!privateTerms.some(x=>node.getText().toLowerCase().includes(x));
 function find(root,pred){let result;const visit=n=>{if(result)return;if(pred(n)){result=n;return;}ts.forEachChild(n,visit)};visit(root);return result;}
 function list(root,pred){const out=[];const visit=n=>{if(pred(n))out.push(n);ts.forEachChild(n,visit)};visit(root);return out;}

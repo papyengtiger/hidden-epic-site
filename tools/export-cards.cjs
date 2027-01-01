@@ -103,7 +103,7 @@ function syncCards({game,site,locale,result,ts}){
  ts=ts||require(process.env.HE_TYPESCRIPT_PATH||require.resolve('typescript',{paths:[game,site,__dirname]}));
  const definitions=cardDefinitions(game,ts);
  const previous=new Map(locale.cards.map(row=>[row.id,row]));
- const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[];
+ const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[];
  const safe=row=>!privateTerms.some(t=>JSON.stringify(row).toLowerCase().includes(t));
  const publicRows=definitions.filter(r=>(previous.has(r.key)||r.key==='captureMaster')&&safe(r));
  if(!publicRows.length)throw Error('No matching public cards');
@@ -156,5 +156,5 @@ function main(){
  console.log('Trainer Card export complete: '+JSON.stringify(summary));
  console.log('Existing Pokemon, shiny, item, berry and ball images preserved. Refresh index.html.');
 }
-module.exports={syncCards,writeAssigned,readAssigned};
+module.exports={syncCards,writeAssigned,readAssigned,cardDefinitions};
 if(require.main===module)try{main();}catch(e){console.error(e.message);process.exitCode=1;}

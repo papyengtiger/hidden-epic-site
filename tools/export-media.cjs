@@ -22,7 +22,7 @@ if(!enumNode)throw Error('SpeciesId enum not found.');
 const idByName=new Map();
 for(const member of enumNode.members){const id=checker.getConstantValue(member);if(Number.isSafeInteger(id)&&id>0)idByName.set(member.name.getText(src).replace(/^["']|["']$/g,''),id);}
 if(!idByName.size)throw Error('No numeric species IDs resolved.');
-const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[];
+const privateTerms=process.env.HE_PRIVATE_EXCLUDES?fs.readFileSync(process.env.HE_PRIVATE_EXCLUDES,'utf8').replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim().toLowerCase()).filter(Boolean):[];
 const safe=s=>!privateTerms.some(t=>String(s).toLowerCase().includes(t));
 const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''),snake=s=>String(s).replace(/([a-z0-9])([A-Z])/g,'$1_$2').toLowerCase();
 const sig=Buffer.from([137,80,78,71,13,10,26,10]);
